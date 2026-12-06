@@ -4,6 +4,10 @@ Halaman promosi satu halaman untuk croissant mentega New Golden Crust dari San B
 
 **Lihat halamannya: [san-bakery.pages.dev](https://san-bakery.pages.dev)**
 
+## Tangkapan layar
+
+![Bagian atas halaman promosi New Golden Crust](screenshots/halaman.jpg)
+
 ## Isi halaman
 
 - Pembuka: croissant mentega yang dipanggang sampai keemasan
