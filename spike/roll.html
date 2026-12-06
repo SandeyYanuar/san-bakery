@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Golden Crust — percobaan roti 3D</title>
+<style>
+  :root { --cream:#f2e8d8; --tan:#d8b88c; --ink:#1b1917; --paper:#f6efe2; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--cream); color: var(--ink); }
+  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  #stage { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 2; }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 3; display: flex; justify-content: space-between;
+        align-items: center; padding: 18px 5vw; background: rgba(242,232,216,.92); border-bottom: 1px solid rgba(27,25,23,.12); }
+  nav b { letter-spacing: .14em; font-size: 15px; }
+  nav span { font-size: 12px; letter-spacing: .04em; opacity: .7; }
+  section { height: 120vh; display: flex; align-items: center; padding: 0 6vw; position: relative; z-index: 1; }
+  section:last-of-type { height: 100vh; }
+  .s1 { background: var(--cream); } .s2 { background: var(--tan); }
+  .s3, .s4 { background: var(--ink); color: var(--paper); }
+  .copy { max-width: 36ch; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; opacity: .75; }
+  h1, h2 { font-family: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif; font-weight: 400;
+           font-size: clamp(44px, 7.2vw, 104px); line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+  p { margin: 22px 0 26px; font-size: 15px; line-height: 1.55; max-width: 30ch; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 13px; }
+  .s3 .btn, .s4 .btn { background: var(--tan); color: var(--ink); }
+  @media (max-width: 760px) { section { align-items: flex-start; padding-top: 96px; } }
+</style>
+</head>
+<body>
+<nav><b>GOLDEN CRUST</b><span>percobaan lama — roti 3D</span></nav>
+<canvas id="stage"></canvas>
+
+<section class="s1"><div class="copy">
+  <div class="eyebrow">Signature cinnamon roll</div>
+  <h1>Digulung<br>dengan<br>tangan.</h1>
+  <p>Adonan lembut, kayu manis pilihan, dipanggang setiap subuh.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+<section class="s2"><div class="copy">
+  <div class="eyebrow">Lapisan pertama</div>
+  <h2>Biarkan<br>mengalir.</h2>
+  <p>Icing krim keju dituang selagi rotinya masih hangat.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+<section class="s3"><div class="copy">
+  <div class="eyebrow">Lapisan kedua</div>
+  <h2>Karamel<br>&amp; pecan.</h2>
+  <p>Karamel asin dan pecan panggang sebagai sentuhan terakhir.</p>
+  <span class="btn">Lihat menu</span>
+</div></section>
+<section class="s4"><div class="copy">
+  <div class="eyebrow">Siap dibawa pulang</div>
+  <h2>Sampai<br>di tangan.</h2>
+  <p>Dikemas satu per satu, masih hangat saat tiba.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+
+<script src="vendor/three.min.js"></script>
+<script src="roll.js"></script>
+</body>
+</html>
