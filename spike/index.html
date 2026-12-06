@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Golden Crust</title>
+<style>
+  :root { --cream:#f2e8d8; --tan:#d8b88c; --ink:#1b1917; --paper:#f6efe2; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { background: var(--cream); color: var(--ink); }
+  body { font-family: "Avenir Next", "Helvetica Neue", Arial, sans-serif; overflow-x: hidden; }
+  #stage { position: fixed; left: 0; top: 0; width: clamp(280px, 46vw, 640px); height: auto; pointer-events: none; z-index: 4; will-change: transform; }
+  #shadow { position: fixed; left: 0; top: 0; width: clamp(280px, 46vw, 640px); height: 60px; pointer-events: none; z-index: 3; will-change: transform, opacity;
+            background: radial-gradient(closest-side, rgba(20,10,4,.42), rgba(20,10,4,0)); }
+  nav { position: fixed; top: 0; left: 0; right: 0; z-index: 7; display: flex; justify-content: space-between;
+        align-items: center; padding: 18px 6vw; background: rgba(242,232,216,.92); border-bottom: 1px solid rgba(27,25,23,.12); }
+  .box { position: fixed; left: 0; top: 0; pointer-events: none; visibility: hidden; will-change: transform; }
+  #boxBack { z-index: 2; } #boxFront { z-index: 5; }
+  .stream { position: fixed; left: 0; top: 0; width: 10px; height: 0; pointer-events: none; z-index: 5; visibility: hidden; transform-origin: 50% 0;
+            border-radius: 0 0 8px 8px; background: linear-gradient(90deg, #d8c2a0, #fff9ee 32%, #ffffff 55%, #e4d1b3); }
+  #stream2 { background: linear-gradient(90deg, #8a3c06, #e08a22 35%, #ffd592 55%, #b85f10); }
+  nav .brand { display: flex; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
+  nav .brand img { height: 34px; width: auto; display: block; margin: -6px 0; }
+  nav b { letter-spacing: .14em; font-size: 15px; white-space: nowrap; }
+  nav span { font-size: 12px; letter-spacing: .04em; opacity: .7; }
+  section { height: 120vh; display: flex; align-items: center; padding: 0 6vw; position: relative; z-index: 1; }
+  section:last-of-type { height: 100vh; }
+  .s1 { background: var(--cream); } .s2 { background: var(--tan); }
+  .s3, .s4 { background: var(--ink); color: var(--paper); }
+  .copy { max-width: 36ch; }
+  .eyebrow { font-size: 12px; letter-spacing: .22em; text-transform: uppercase; margin-bottom: 18px; opacity: .75; }
+  h1, h2 { font-family: "Didot", "Bodoni 72", "Playfair Display", Georgia, serif; font-weight: 400;
+           font-size: clamp(40px, 5.6vw, 88px); line-height: .95; letter-spacing: -.01em; text-transform: uppercase; }
+  p { margin: 22px 0 26px; font-size: 15px; line-height: 1.55; max-width: 30ch; }
+  .btn { display: inline-block; padding: 12px 22px; border-radius: 99px; background: var(--ink); color: var(--paper); font-size: 13px; }
+  .s3 .btn, .s4 .btn { background: var(--tan); color: var(--ink); }
+  /* HP / layar tegak: teks menetap di atas dan berganti dengan pudar, roti menetap di bawah */
+  body.m section { background: transparent; }
+  body.m .copy { position: fixed; top: 104px; left: 6vw; right: 6vw; max-width: none; opacity: 0; will-change: opacity; }
+  body.m h1, body.m h2 { font-size: clamp(34px, 10.5vw, 56px); }
+  body.m p { margin: 14px 0 18px; }
+  body.m #stage, body.m #shadow { width: min(78vw, 420px); }
+  body.m .stream { -webkit-mask-image: linear-gradient(transparent, #000 45%); mask-image: linear-gradient(transparent, #000 45%); }
+</style>
+</head>
+<body>
+<nav><a class="brand" href="#"><img src="logo.png" alt=""><b>NEW GOLDEN CRUST</b></a></nav>
+<img id="boxBack" class="box" src="box/box_back.webp" alt="">
+<div id="shadow"></div>
+<canvas id="stage" width="480" height="308"></canvas>
+<div id="stream" class="stream"></div>
+<div id="stream2" class="stream"></div>
+<img id="boxFront" class="box" src="box/box_front.webp" alt="">
+
+<section class="s1"><div class="copy">
+  <div class="eyebrow">Signature butter croissant</div>
+  <h1>Dipanggang<br>sampai<br>keemasan.</h1>
+  <p>Mentega asli dan adonan berlapis, dipanggang setiap subuh.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+<section class="s2"><div class="copy">
+  <div class="eyebrow">Sentuhan manis</div>
+  <h2>Disiram<br>krim.</h2>
+  <p>Krim vanila dituang selagi croissant masih hangat.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+<section class="s3"><div class="copy">
+  <div class="eyebrow">Sentuhan terakhir</div>
+  <h2>Lelehan<br>karamel.</h2>
+  <p>Karamel asin digoreskan di atas krim, manis dan gurih sekaligus.</p>
+  <span class="btn">Lihat menu</span>
+</div></section>
+<section class="s4"><div class="copy">
+  <div class="eyebrow">Siap dibawa pulang</div>
+  <h2>Hangat<br>sampai<br>rumah.</h2>
+  <p>Dikemas satu per satu, masih hangat saat tiba.</p>
+  <span class="btn">Pesan sekarang</span>
+</div></section>
+
+<script src="frames/meta.js"></script>
+<script src="croissant.js"></script>
+</body>
+</html>
